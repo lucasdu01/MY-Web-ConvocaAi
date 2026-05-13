@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convoca Aí – Seleção Brasileira</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <span class="flag">🇧🇷</span>
+        <div>
+          <h1>Convoca Aí</h1>
+          <p>Monte sua Seleção Brasileira</p>
+        </div>
+      </div>
+
+      <!-- CONTADOR FIXO -->
+      <div class="counter-bar">
+        <div class="counter-item" id="counter-goleiros">
+          <span class="counter-label">Goleiros</span>
+          <span class="counter-value"><span id="qtd-goleiros">0</span>/3</span>
+        </div>
+        <div class="divider"></div>
+        <div class="counter-item" id="counter-total">
+          <span class="counter-label">Total</span>
+          <span class="counter-value"><span id="qtd-total">0</span>/26</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-layout">
+
+    <!-- COLUNA ESQUERDA: Seleção de jogadores -->
+    <section class="selection-panel">
+      <h2 class="section-title">Escolha seus 26 convocados</h2>
+      <div id="players-container"></div>
+    </section>
+
+    <!-- COLUNA DIREITA: Painel de convocados -->
+    <aside class="summary-panel">
+      <h2 class="section-title">Lista de Convocados</h2>
+
+      <div id="convocados-lista">
+        <p class="empty-msg" id="empty-msg">Nenhum jogador selecionado ainda.</p>
+
+        <div class="convocados-grupo" id="conv-Goleiro">
+          <h3>Goleiros</h3>
+          <ul id="list-Goleiro"></ul>
+        </div>
+        <div class="convocados-grupo" id="conv-Defensor">
+          <h3>Defensores</h3>
+          <ul id="list-Defensor"></ul>
+        </div>
+        <div class="convocados-grupo" id="conv-Meio-campista">
+          <h3>Meio-campistas</h3>
+          <ul id="list-Meio-campista"></ul>
+        </div>
+        <div class="convocados-grupo" id="conv-Atacante">
+          <h3>Atacantes</h3>
+          <ul id="list-Atacante"></ul>
+        </div>
+      </div>
+
+      <button id="btn-finalizar" class="btn-finalizar" disabled>
+        Finalizar Convocação
+      </button>
+    </aside>
+
+  </main>
+
+  <!-- MODAL DE RESULTADO -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" id="modal-card">
+      <button class="modal-close" id="btn-fechar-modal">✕</button>
+      <div id="resultado-content">
+        <div class="resultado-header">
+          <span class="flag-lg">🇧🇷</span>
+          <h2>Minha Seleção Brasileira</h2>
+        </div>
+        <div id="resultado-lista"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-download" id="btn-download">📥 Salvar como Imagem</button>
+        <button class="btn-copiar" id="btn-copiar">📋 Copiar Texto</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+    integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="app.js"></script>
+</body>
+</html>
